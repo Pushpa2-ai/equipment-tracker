@@ -1,0 +1,65 @@
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: equipment-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: equipment_tracker
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: equipment_docker_password
+    volumes:
+      - equipment_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d equipment_tracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: equipment-redis-docker
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: equipment-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_NAME: equipment_tracker
+      DB_USER: postgres
+      DB_PASSWORD: equipment_docker_password
+      DB_HOST: db
+      DB_PORT: 5432
+      REDIS_URL: redis://redis:6379/0
+      ALLOWED_HOSTS: localhost,127.0.0.1,backend
+      DEBUG: "True"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: equipment-frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: http://localhost:8000/api
+      VITE_WS_URL: ws://localhost:8000/ws/equipment/
+    ports:
+      - "5174:5173"
+    depends_on:
+      - backend
+
+volumes:
+  equipment_postgres_data:

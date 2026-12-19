@@ -1,0 +1,11 @@
+
+Django==5.2.11
+djangorestframework
+django-cors-headers
+djangorestframework-simplejwt
+psycopg[binary]
+channels
+channels-redis
+python-dotenv
+daphne
+redis==5.2.1
