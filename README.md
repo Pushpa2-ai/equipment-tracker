@@ -394,13 +394,11 @@ The following workflows have been manually verified:
 
 ## 📸 Application Screenshots
 
-### 1. Dashboard
+### 1. Dashboard — Overview
+![EquipTrack Dashboard Top](docs/screenshots/dashboard-top.jpeg)
 
-![EquipTrack Dashboard](docs/screenshots/dashboard-top.jpeg)
-
-### 2. Equipment Inventory
-
-![Equipment Inventory](docs/screenshots/dashboard-bottom.jpeg)
+### 2. Dashboard — Analytics and Equipment
+![EquipTrack Dashboard Bottom](docs/screenshots/dashboard-bottom.jpeg)
 
 ---
 
