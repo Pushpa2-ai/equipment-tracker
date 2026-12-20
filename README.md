@@ -396,15 +396,11 @@ The following workflows have been manually verified:
 
 ### 1. Dashboard
 
-![EquipTrack Dashboard](docs/screenshots/dashboard.png)
+![EquipTrack Dashboard](docs/screenshots/dashboard-top.jpeg)
 
 ### 2. Equipment Inventory
 
-![Equipment Inventory](docs/screenshots/equipment-inventory.png)
-
-### 3. Equipment Management
-
-![Equipment Management](docs/screenshots/equipment-management.png)
+![Equipment Inventory](docs/screenshots/dashboard-bottom.jpeg)
 
 ---
 
