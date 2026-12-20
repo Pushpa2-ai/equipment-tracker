@@ -1,222 +1,128 @@
-# EquipTrack | Real-Time Equipment Tracker
+# ⚓ EquipTrack — Real-Time Equipment Tracker
 
-**A Full-Stack Equipment Management Application**
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![WebSockets](https://img.shields.io/badge/Real--Time-WebSockets-00A6A6)
 
-Built as a take-home assignment for EyeROV Technologies.
+> 🚀 **Full Stack Developer Intern — Take-Home Assignment for EyeROV Technologies**
 
-\<p align="center">   React · Django REST Framework · PostgreSQL · Django Channels · Redis · Docker \</p>
+A real-time equipment management application built using React and Django REST Framework. The application enables users to manage equipment records, monitor equipment status, and synchronize updates instantly across multiple browser sessions using WebSockets.
 
 ---
 
-## Overview
+## 📑 Table of Contents
 
-EquipTrack is a full-stack web application developed to manage and monitor equipment through a centralized dashboard.
+- [✨ Features](#-features)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [🏗️ System Architecture](#️-system-architecture)
+- [📂 Project Structure](#-project-structure)
+- [🗄️ Database Design](#️-database-design)
+- [🔌 API Documentation](#-api-documentation)
+- [⚡ Real-Time Communication](#-real-time-communication)
+- [🐳 Installation and Setup](#-installation-and-setup)
+- [🧪 Testing and Verification](#-testing-and-verification)
+- [📸 Application Screenshots](#-application-screenshots)
+- [👩‍💻 Author](#-author)
 
-The application allows authenticated users to add, view, edit, and delete equipment records. Each equipment record contains a name, type, and status.
+---
 
-A real-time communication system using WebSockets ensures that equipment changes are automatically reflected across all connected browser tabs without requiring manual page refreshes.
+## ✨ Features
 
-The application also includes JWT-based login and a Docker Compose configuration for running the complete application.
-
-## Features
-
-### Equipment Management
-
-- Add new equipment records.
-- View all registered equipment.
-- Edit existing equipment details.
+### 📦 Equipment Management
+- Create new equipment records.
+- View and manage equipment inventory.
+- Edit equipment details.
 - Delete equipment records.
 - Track equipment name, type, and status.
 
-### Real-Time Updates
-
-- WebSocket-based communication using Django Channels.
+### ⚡ Real-Time Synchronization
+- WebSocket communication using Django Channels.
 - Redis-powered channel layer.
-- Automatic event broadcasting when equipment records are created, updated, or deleted.
-- Automatic inventory synchronization across multiple open browser tabs.
+- Automatic event broadcasting when equipment is created, updated, or deleted.
+- Synchronization across multiple open browser tabs without manual refreshing.
 
-### Authentication
-
-- User login using username and password.
+### 🔐 Authentication
+- Login using username and password.
 - JWT access and refresh token generation.
 - Authentication for protected equipment API endpoints.
 
-### Dashboard
-
-- Equipment inventory overview.
-- Total equipment count.
-- Available, In Use, and Maintenance statistics.
+### 📊 Interactive Dashboard
+- Total equipment statistics.
+- Available, In Use, and Maintenance status counts.
 - Equipment status distribution.
-- Search functionality.
-- Responsive dashboard interface.
+- Equipment search functionality.
+- Responsive marine-inspired dashboard interface.
 
-### Docker Support
-
-- Containerized frontend and backend.
+### 🐳 Docker Support
+- Containerized React frontend.
+- Containerized Django backend.
 - PostgreSQL database container.
 - Redis container.
-- Docker Compose orchestration.
+- Single-command application startup using Docker Compose.
 
-## Technology Stack
+---
 
-| Component        | Technology               |
-| ---------------- | ------------------------ |
-| Frontend         | React.js, Vite           |
-| Styling          | Tailwind CSS, Custom CSS |
-| Icons            | Lucide React             |
-| API Client       | Axios                    |
-| Backend          | Python, Django           |
-| REST API         | Django REST Framework    |
-| Authentication   | JWT, SimpleJWT           |
-| Database         | PostgreSQL               |
-| WebSockets       | Django Channels          |
-| Channel Layer    | Redis                    |
-| ASGI Server      | Daphne                   |
-| Containerization | Docker, Docker Compose   |
+## 🛠️ Tech Stack
 
-## Application Architecture
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | Tailwind CSS, Custom CSS |
+| Icons | Lucide React |
+| API Client | Axios |
+| Backend | Python, Django |
+| REST API | Django REST Framework |
+| Authentication | JWT, SimpleJWT |
+| Database | PostgreSQL |
+| Real-Time Communication | Django Channels, WebSockets |
+| Message Layer | Redis |
+| ASGI Server | Daphne |
+| Containerization | Docker, Docker Compose |
+
+---
+
+## 🏗️ System Architecture
 
 ```text
-                  Browser
-                     |
-              React Dashboard
-                     |
-                Axios API
-                     |
-             Django REST API
-                     |
-              Django Backend
-                     |
-                 PostgreSQL
-                     |
-              Equipment Events
-                     |
-                Redis Layer
-                     |
-              Django Channels
-                     |
-                  WebSocket
-                     |
-          All Connected Browser Tabs
+                   User Browser
+                        |
+                 React Dashboard
+                        |
+                  Axios Requests
+                        |
+                Django REST API
+                        |
+                 Django Backend
+                        |
+                   PostgreSQL
+                        |
+                 Equipment Events
+                        |
+                      Redis
+                        |
+                 Django Channels
+                        |
+                    WebSocket
+                        |
+              Connected Browser Tabs
 ```
 
-### Real-Time Update Workflow
+### 🔄 Application Workflow
 
-1. A user performs an equipment operation through the dashboard.
-2. The frontend sends the request to the Django REST API.
+1. The user performs an equipment operation through the React dashboard.
+2. Axios sends an HTTP request to the Django REST API.
 3. Django validates the request and performs the database operation.
-4. Django broadcasts the corresponding event through the Redis-backed channel layer.
+4. Django broadcasts an event through the Redis-backed Channels layer.
 5. Django Channels delivers the event to connected WebSocket clients.
-6. Each connected dashboard refreshes its equipment data automatically.
+6. The frontend refreshes its equipment data automatically.
 
-This keeps equipment information synchronized across multiple browser tabs.
+---
 
-## Database Design
-
-The application uses PostgreSQL to store equipment records.
-
-### Equipment Model
-
-| Field      | Data Type     | Description               |
-| ---------- | ------------- | ------------------------- |
-| id         | BigAutoField  | Primary key               |
-| name       | CharField     | Equipment name            |
-| type       | CharField     | Equipment type            |
-| status     | CharField     | Current equipment status  |
-| created_at | DateTimeField | Record creation timestamp |
-| updated_at | DateTimeField | Last update timestamp     |
-
-### Equipment Status Values
-
-| Status      | Description                    |
-| ----------- | ------------------------------ |
-| AVAILABLE   | Equipment is available         |
-| IN_USE      | Equipment is currently in use  |
-| MAINTENANCE | Equipment requires maintenance |
-
-## REST API Documentation
-
-**Base URL**
-
-```text
-http://localhost:8000/api/
-```
-
-### Authentication API
-
-| Method | Endpoint       | Description                               |
-| ------ | -------------- | ----------------------------------------- |
-| POST   | `/auth/login/` | Authenticate user and generate JWT tokens |
-
-Example request:
-
-```json
-{
-  "username": "your_username",
-  "password": "your_password"
-}
-```
-
-### Equipment APIs
-
-| Method | Endpoint           | Description                |
-| ------ | ------------------ | -------------------------- |
-| GET    | `/equipment/`      | Retrieve all equipment     |
-| POST   | `/equipment/`      | Create equipment           |
-| GET    | `/equipment/{id}/` | Retrieve equipment by ID   |
-| PATCH  | `/equipment/{id}/` | Partially update equipment |
-| PUT    | `/equipment/{id}/` | Update equipment           |
-| DELETE | `/equipment/{id}/` | Delete equipment           |
-
-Protected API requests require the JWT access token:
-
-```text
-Authorization: Bearer <access_token>
-```
-
-### Example Equipment Request
-
-```json
-{
-  "name": "Inspection ROV",
-  "type": "ROV",
-  "status": "AVAILABLE"
-}
-```
-
-## WebSocket Communication
-
-**WebSocket URL**
-
-```text
-ws://localhost:8000/ws/equipment/
-```
-
-The application uses Django Channels and Redis to broadcast equipment events to connected clients.
-
-### Supported Events
-
-- `created`
-- `updated`
-- `deleted`
-
-Example event payload:
-
-```json
-{
-  "event": "updated",
-  "equipment": {
-    "id": 1,
-    "name": "Inspection ROV",
-    "type": "ROV",
-    "status": "IN_USE"
-  }
-}
-```
-
-When an event is received, the frontend automatically retrieves the latest equipment list.
-
-## Project Structure
+## 📂 Project Structure
 
 ```text
 equipment-tracker/
@@ -259,18 +165,128 @@ equipment-tracker/
 └── README.md
 ```
 
-## Installation and Setup
+---
+
+## 🗄️ Database Design
+
+The application uses PostgreSQL to persist equipment information.
+
+### Equipment Model
+
+| Field | Data Type | Description |
+|---|---|---|
+| id | BigAutoField | Unique equipment identifier |
+| name | CharField | Equipment name |
+| type | CharField | Equipment category |
+| status | CharField | Current equipment status |
+| created_at | DateTimeField | Record creation timestamp |
+| updated_at | DateTimeField | Last modification timestamp |
+
+### Equipment Status
+
+| Status | Description |
+|---|---|
+| `AVAILABLE` | Equipment is available for use |
+| `IN_USE` | Equipment is currently in use |
+| `MAINTENANCE` | Equipment requires maintenance |
+
+---
+
+## 🔌 API Documentation
+
+**Base URL:** `http://localhost:8000/api/`
+
+### 🔐 Authentication Endpoint
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/login/` | Authenticate user and generate JWT tokens |
+
+Example request:
+
+```json
+{
+  "username": "your_username",
+  "password": "your_password"
+}
+```
+
+### 📦 Equipment Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/equipment/` | Retrieve all equipment |
+| POST | `/equipment/` | Create equipment |
+| GET | `/equipment/{id}/` | Retrieve equipment by ID |
+| PATCH | `/equipment/{id}/` | Partially update equipment |
+| PUT | `/equipment/{id}/` | Update equipment |
+| DELETE | `/equipment/{id}/` | Delete equipment |
+
+**Authorization Header:**
+
+```text
+Authorization: Bearer <access_token>
+```
+
+### Example Equipment Request
+
+```json
+{
+  "name": "Inspection ROV",
+  "type": "ROV",
+  "status": "AVAILABLE"
+}
+```
+
+---
+
+## ⚡ Real-Time Communication
+
+**WebSocket Endpoint:**
+
+```text
+ws://localhost:8000/ws/equipment/
+```
+
+The application uses Django Channels and Redis to broadcast equipment events to connected browser sessions.
+
+### Supported Events
+
+- `created`
+- `updated`
+- `deleted`
+
+### Example WebSocket Event
+
+```json
+{
+  "event": "updated",
+  "equipment": {
+    "id": 1,
+    "name": "Inspection ROV",
+    "type": "ROV",
+    "status": "IN_USE"
+  }
+}
+```
+
+When an event is received, the frontend automatically retrieves the latest equipment records.
+
+---
+
+## 🐳 Installation and Setup
 
 ### Prerequisites
 
 - Docker Desktop
 - Git
-- A modern web browser
+- Modern web browser
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/Pushpa2-ai/equipment-tracker.git
+
 cd equipment-tracker
 ```
 
@@ -292,26 +308,26 @@ DB_PORT=5432
 REDIS_URL=redis://127.0.0.1:6380/0
 ```
 
-**Note:** When using Docker Compose, the database and Redis connection settings are overridden by the Docker service configuration. The values above are for local backend development.
+**Note:** Docker Compose overrides the database and Redis connection settings for container communication. These local values are intended for running the backend outside Docker.
 
-Never commit `.env` files or production secrets to GitHub.
+Never commit environment files or secret credentials to GitHub.
 
 ### 3. Build and Start the Application
 
-Run the following command from the project root:
+Run from the project root:
 
 ```bash
 docker compose up --build -d
 ```
 
-Docker Compose starts four services:
+This starts four services:
 
-| Service  | Description              |
-| -------- | ------------------------ |
-| Frontend | React development server |
-| Backend  | Django and Daphne        |
-| Database | PostgreSQL 17            |
-| Redis    | Redis 7                  |
+| Service | Technology |
+|---|---|
+| Frontend | React + Vite |
+| Backend | Django + Daphne |
+| Database | PostgreSQL 17 |
+| Cache / Messaging | Redis 7 |
 
 ### 4. Create a Superuser
 
@@ -319,93 +335,80 @@ Docker Compose starts four services:
 docker compose exec backend python manage.py createsuperuser
 ```
 
-Follow the prompts to create your login account.
+Follow the prompts to create your login credentials.
 
 ### 5. Access the Application
 
-| Service      | Address                                                      |
-| ------------ | ------------------------------------------------------------ |
-| Frontend     | [http://localhost:5174](http://localhost:5174)               |
-| Backend API  | [http://localhost:8000/api/](http://localhost:8000/api/)     |
-| Django Admin | [http://localhost:8000/admin/](http://localhost:8000/admin/) |
-| WebSocket    | ws\://localhost:8000/ws/equipment/                           |
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5174 |
+| Backend API | http://localhost:8000/api/ |
+| Django Admin | http://localhost:8000/admin/ |
+| WebSocket | ws://localhost:8000/ws/equipment/ |
 
-Log in using the superuser credentials created in the previous step.
+Log in using the superuser credentials created above.
 
-## Useful Docker Commands
+### 🐳 Useful Docker Commands
 
-Start the application:
-
-```bash
-docker compose up -d
-```
-
-Rebuild containers:
-
-```bash
-docker compose up --build -d
-```
-
-Check container status:
+**Check running containers**
 
 ```bash
 docker compose ps
 ```
 
-View application logs:
+**View application logs**
 
 ```bash
 docker compose logs -f
 ```
 
-Stop the application:
+**Restart services**
+
+```bash
+docker compose restart
+```
+
+**Stop services**
 
 ```bash
 docker compose down
 ```
 
-## Verification
+---
 
-The following application workflows have been manually verified:
+## 🧪 Testing and Verification
 
-- User login using JWT authentication.
-- Equipment creation, listing, editing, and deletion.
+The following workflows have been manually verified:
+
+- User login through the React frontend.
+- Equipment creation and retrieval.
+- Equipment editing and deletion.
 - Equipment status changes.
 - WebSocket connection and event broadcasting.
-- Automatic synchronization across multiple browser tabs.
-- PostgreSQL integration.
-- Redis-backed real-time communication.
-- Docker Compose startup and application integration.
+- Real-time synchronization across two browser tabs.
+- PostgreSQL database integration.
+- Redis-backed communication.
+- Docker Compose startup and integration.
 
-## Screenshots
+---
 
-Add actual screenshots of the running application in the following directory:
+## 📸 Application Screenshots
 
-```text
-docs/
-└── screenshots/
-    ├── dashboard.png
-    ├── equipment-inventory.png
-    └── equipment-management.png
-```
+### 1. Dashboard
 
-### Dashboard
+![EquipTrack Dashboard](docs/screenshots/dashboard.png)
 
+### 2. Equipment Inventory
 
+![Equipment Inventory](docs/screenshots/equipment-inventory.png)
 
-### Equipment Inventory
+### 3. Equipment Management
 
+![Equipment Management](docs/screenshots/equipment-management.png)
 
+---
 
-## Future Improvements
-
-- Equipment assignment and return management.
-- Maintenance history and scheduling.
-- Role-based access control.
-- Advanced inventory filtering and reporting.
-- Automated backend and frontend test coverage.
-
-## Author
+## 👩‍💻 Author
 
 **Pushpa Kumari**
 
@@ -417,6 +420,6 @@ B.Tech — Artificial Intelligence and Data Science
 
 ---
 
-\<p align="center">
-&#x20; Built with React, Django, PostgreSQL, WebSockets and Redis.
-\</p>
+<p align="center">
+  **EquipTrack — Real-Time Equipment Management**
+</p>
